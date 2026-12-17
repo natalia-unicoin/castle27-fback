@@ -303,29 +303,57 @@ p{text-wrap:pretty}
 .nav-links .dropdown-content a:hover{background:#F8F8FA;color:#A03FA3!important}
 @media(max-width:768px){.nav-links .dropdown{flex-direction:column;align-items:center;width:100%;text-align:center}.nav-links .dropdown>a:after{display:none}.nav-links .dropdown-content{display:flex;position:static;transform:none;box-shadow:none;border:0;background:transparent;margin:0;min-width:0}.nav-links .dropdown-content:before{display:none}.nav-links .dropdown-content a{color:inherit!important;padding:8px 0!important;border:0;font-size:14px;opacity:.85;text-align:center}}
 </style>
-<style id="dd-fix">.dropdown{position:relative}.dropdown>a{cursor:default}.dropdown:hover:after,.dropdown.open:after{content:"";position:absolute;left:-24px;right:-24px;top:100%;height:26px;z-index:100}.dropdown:hover .dropdown-content,.dropdown:focus-within .dropdown-content,.dropdown.open .dropdown-content{display:flex!important}.nav-links .dropdown>a:after,.dropdown>a:after{content:"";display:inline-block;margin-left:7px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:middle}@media(max-width:768px){.dropdown>a:after{display:none}}</style>
+<style id="nav-unify">
+#main-header{background:rgba(255,255,255,.98)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;border-bottom:1px solid #E5E7EB!important;box-shadow:0 4px 20px rgba(0,0,0,.05)!important;padding:16px clamp(30px,5vw,100px)!important}
+#main-header .logo-light{display:none!important}#main-header .logo-dark{display:block!important}
+#main-header .nav-links{gap:40px!important}
+#main-header .nav-links>a,#main-header .nav-links .dropdown>a{color:#1A1A1A!important;font-family:'Inter',sans-serif!important;font-size:15px!important;font-weight:700!important;letter-spacing:1px!important;text-transform:none!important;text-decoration:none}
+#main-header .nav-links>a:hover,#main-header .nav-links .dropdown:hover>a,#main-header .nav-links .dropdown.open>a{color:#A03FA3!important}
+#main-header .lang-select{color:#1A1A1A!important;border-color:#E5E7EB!important;background-image:url('data:image/svg+xml;utf8,<svg fill="%231A1A1A" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>')!important}
+.mobile-menu-toggle{color:#1A1A1A!important}
+#main-header .nav-links .dropdown{position:relative;display:flex;align-items:center;padding:22px 0;margin:-22px 0}
+#main-header .nav-links .dropdown>a{cursor:default;display:inline-flex;align-items:center}
+#main-header .nav-links .dropdown>a:after{content:"";display:inline-block;margin-left:7px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+#main-header .nav-links .dropdown-content{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:0!important;min-width:230px;background:#fff;border:1px solid #E5E7EB;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.12);overflow:hidden;z-index:101;flex-direction:column}
+#main-header .nav-links .dropdown:hover .dropdown-content,#main-header .nav-links .dropdown:focus-within .dropdown-content,#main-header .nav-links .dropdown.open .dropdown-content{display:flex!important}
+#main-header .nav-links .dropdown-content a{color:#1A1A1A!important;padding:14px 20px!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;white-space:nowrap;border-bottom:1px solid #F3F4F6;display:block;text-transform:none!important}
+#main-header .nav-links .dropdown-content a:last-child{border-bottom:0}
+#main-header .nav-links .dropdown-content a:hover{background:#F8F8FA;color:#A03FA3!important}
+@media(max-width:768px){#main-header .nav-links .dropdown{flex-direction:column;align-items:center;width:100%;text-align:center;padding:0;margin:0}#main-header .nav-links .dropdown>a:after{display:none}#main-header .nav-links .dropdown-content{display:flex!important;position:static;transform:none;box-shadow:none;border:0;background:transparent;min-width:0;width:100%}#main-header .nav-links .dropdown-content a{border:0;padding:8px 5vw!important;font-weight:500!important}}
+</style>
 <script id="dd-js">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".dropdown>a");var all=document.querySelectorAll(".dropdown");if(a){e.preventDefault();var d=a.parentNode,o=d.classList.contains("open");all.forEach(function(x){x.classList.remove("open")});if(!o)d.classList.add("open")}else{all.forEach(function(x){x.classList.remove("open")})}});</script>
+<style id="hdr-base">
+#main-header{position:fixed;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;z-index:100}
+#main-header .header-logo img{height:32px;width:auto;object-fit:contain}
+#main-header .nav-links{display:flex;align-items:center}
+#main-header .header-actions{display:flex;align-items:center;gap:24px}
+#main-header .lang-select{background-color:transparent;border:1px solid #E5E7EB;font-family:'Inter',sans-serif;background-repeat:no-repeat;background-position:right 4px center;background-size:16px;-webkit-appearance:none;appearance:none;font-weight:700;font-size:14px;cursor:pointer;outline:none;padding:4px 24px 4px 8px;border-radius:4px}
+.mobile-menu-toggle{display:none;background:none;border:none;font-size:24px;cursor:pointer}
+@media(max-width:768px){.mobile-menu-toggle{display:block}#main-header .nav-links{display:none;width:100%;position:absolute;top:100%;left:0;background:#fff;flex-direction:column;padding:20px 0;box-shadow:0 10px 20px rgba(0,0,0,.1);border-top:1px solid #EEE}#main-header .nav-links.active{display:flex!important}#main-header .nav-links>a{padding:10px 5vw}}
+</style>
 </head>
 <body>
 
     <!-- Header -->
-    <header>
+    <header id="main-header">
         <a href="index_es.html" class="header-logo">
-            <img src="./public/images/common/logo-color.svg?v=4" alt="Castle Logo">
+            <img src="./public/images/common/logo-color.svg?v=4" alt="CASTLE" class="logo-light">
+            <img src="./public/images/common/logo-color.svg?v=4" alt="CASTLE" class="logo-dark">
         </a>
-        <nav class="nav-links desktop-only">
+        <nav class="nav-links" id="main-nav">
             <a href="about_es.html" style="text-transform: none;">Somos Castle</a>
-            <a href="reset_es.html">Reset</a>
-            <a href="masterclass_es.html">MasterClasses</a>
+            <div class="dropdown"><a href="#" role="button" aria-haspopup="true">MasterClass y Series</a><div class="dropdown-content"><a href="reset_es.html">Programa Reset</a><a href="masterclass_es.html">Serie MasterClass</a></div></div>
             <a href="partners_es.html" style="text-transform: none;">Partners</a>
             <a href="contact_es.html" style="text-transform: none;">Contáctanos</a>
         </nav>
+        <button class="mobile-menu-toggle" onclick="document.getElementById('main-nav').classList.toggle('active')">
+            ☰
+        </button>
         <div class="header-actions">
-            <select class="lang-select" onchange="location = this.value;" style="color: #1A1A1A !important; border-color: #E5E7EB; background-image: url('data:image/svg+xml;utf8,<svg fill='%231A1A1A' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>');">
-                <option value="cookie-policy.html">EN</option>
-                <option value="cookie-policy_es.html" selected>ES</option>
+            <select class="lang-select" onchange="if(this.value) { localStorage.setItem('lang_selected', 'true'); window.location.href=this.value; }">
+                <option value="cookie-policy.html">ENG</option>
+                <option value="cookie-policy_es.html" selected>ESP</option>
             </select>
-            <a href="index.html" class="btn-nav">ENTRAR A LA APP</a>
         </div>
     </header>
 
