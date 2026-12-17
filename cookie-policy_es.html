@@ -303,6 +303,8 @@ p{text-wrap:pretty}
 .nav-links .dropdown-content a:hover{background:#F8F8FA;color:#A03FA3!important}
 @media(max-width:768px){.nav-links .dropdown{flex-direction:column;align-items:center;width:100%;text-align:center}.nav-links .dropdown>a:after{display:none}.nav-links .dropdown-content{display:flex;position:static;transform:none;box-shadow:none;border:0;background:transparent;margin:0;min-width:0}.nav-links .dropdown-content:before{display:none}.nav-links .dropdown-content a{color:inherit!important;padding:8px 0!important;border:0;font-size:14px;opacity:.85;text-align:center}}
 </style>
+<style id="dd-fix">.dropdown{position:relative}.dropdown>a{cursor:default}.dropdown:hover:after,.dropdown.open:after{content:"";position:absolute;left:-24px;right:-24px;top:100%;height:26px;z-index:100}.dropdown:hover .dropdown-content,.dropdown:focus-within .dropdown-content,.dropdown.open .dropdown-content{display:flex!important}.nav-links .dropdown>a:after,.dropdown>a:after{content:"";display:inline-block;margin-left:7px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:middle}@media(max-width:768px){.dropdown>a:after{display:none}}</style>
+<script id="dd-js">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".dropdown>a");var all=document.querySelectorAll(".dropdown");if(a){e.preventDefault();var d=a.parentNode,o=d.classList.contains("open");all.forEach(function(x){x.classList.remove("open")});if(!o)d.classList.add("open")}else{all.forEach(function(x){x.classList.remove("open")})}});</script>
 </head>
 <body>
 
@@ -313,7 +315,7 @@ p{text-wrap:pretty}
         </a>
         <nav class="nav-links desktop-only">
             <a href="about_es.html" style="text-transform: none;">Somos Castle</a>
-            <div class="dropdown"><a href="masterclass_es.html" style="text-transform: none;">Programas MasterClass</a><div class="dropdown-content"><a href="reset_es.html">Reset de Bienestar y Riqueza</a><a href="masterclass_es.html">MasterClasses</a></div></div>
+            <div class="dropdown"><a href="#" role="button" aria-haspopup="true" style="text-transform: none;">Programas MasterClass</a><div class="dropdown-content"><a href="reset_es.html">Reset de Bienestar y Riqueza</a><a href="masterclass_es.html">MasterClasses</a></div></div>
             <a href="partners_es.html" style="text-transform: none;">Partners</a>
             <a href="contact_es.html" style="text-transform: none;">Contáctanos</a>
         </nav>
