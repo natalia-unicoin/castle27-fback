@@ -900,10 +900,15 @@ p{text-wrap:pretty}
 .hero .hv-snd .ic-on{display:none}.hero .hv-snd.is-on .ic-on{display:block}.hero .hv-snd.is-on .ic-off{display:none}
 .hero .hero-dots{z-index:7}
 @media(max-width:768px){.hero .hv-snd{bottom:44px;right:16px;padding:9px 14px}}
+.hero .hv-cc{position:absolute;right:calc(max(20px,3vw) + 190px);bottom:22px;z-index:7;background:rgba(26,26,26,.72);color:#fff;border:1.5px solid #fff;border-radius:50px;padding:10px 16px;font:700 13px Inter,sans-serif;letter-spacing:.5px;cursor:pointer;transition:background .2s,color .2s}
+.hero .hv-cc[aria-pressed="false"]{opacity:.7}
+.hero .hv-cc:hover,.hero .hv-cc:focus-visible{background:#fff;color:#1A1A1A}
+.hero .hv video::cue{font:600 clamp(15px,1.5vw,22px) Inter,sans-serif;color:#fff;background:rgba(26,26,26,.78)}
+@media(max-width:768px){.hero .hv-cc{bottom:44px;right:auto;left:16px;padding:9px 14px}}
 </style>
 <section class="hero snap-section">
         <div class="hero-gradient"></div>
-<div class="hv" role="group" aria-label="Castle introduction video"><video id="heroVid" muted playsinline preload="metadata" poster="./public/images/common/hero-video-poster.jpg"><source src="./public/videos/hero.mp4" type="video/mp4"></video><button type="button" class="hv-snd" id="heroSnd" aria-pressed="false"><svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="off">Turn on sound</span><span class="on">Mute</span></button></div>
+<div class="hv" role="group" aria-label="Castle introduction video"><video id="heroVid" muted playsinline preload="metadata" poster="./public/images/common/hero-video-poster.jpg"><source src="./public/videos/hero.mp4" type="video/mp4"><track id="heroTrack" kind="subtitles" srclang="en" label="English" src="./public/videos/hero-en.vtt"></video><button type="button" class="hv-cc" id="heroCC" hidden aria-pressed="true" aria-label="Hide subtitles" data-on="Hide subtitles" data-off="Show subtitles">CC</button><button type="button" class="hv-snd" id="heroSnd" aria-pressed="false"><svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="off">Turn on sound</span><span class="on">Mute</span></button></div>
         
         <div class="hero-container">
             <div class="hero-content" style="max-width: 900px; width: 100%; padding-top: clamp(20px, 6vh, 80px);">
@@ -926,6 +931,10 @@ function show(i,auto){clearTimeout(t);h.classList.toggle('s2',i===1);dots(i);
 d.forEach(function(x,k){x.addEventListener('click',function(){show(k,false)})});
 v.addEventListener('ended',function(){if(!reduce)show(1,true)});
 b.addEventListener('click',function(){v.muted=!v.muted;var on=!v.muted;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');if(on&&v.paused&&!h.classList.contains('s2')){var p=v.play();if(p&&p.catch)p.catch(function(){})}});
+var tr=document.getElementById('heroTrack'),cc=document.getElementById('heroCC');
+if(tr&&cc){var tt=v.textTracks[0];function ready(){if(!tt||!tt.cues||!tt.cues.length)return;for(var i=0;i<tt.cues.length;i++){tt.cues[i].line=-4}tt.mode='showing';cc.hidden=false}
+tr.addEventListener('load',ready);if(tt){tt.mode='hidden';if(tt.cues&&tt.cues.length)ready()}
+cc.addEventListener('click',function(){var on=tt.mode!=='showing';tt.mode=on?'showing':'hidden';cc.setAttribute('aria-pressed',on?'true':'false');var l=on?cc.dataset.on:cc.dataset.off;cc.setAttribute('aria-label',l)})}
 if(reduce){show(1,false)}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}
 })();
 </script>
@@ -978,7 +987,7 @@ if(reduce){show(1,false)}else{var p=v.play();if(p&&p.catch)p.catch(function(){})
 .hero .hero-title,.hero .hs h1{text-align:left!important}
 .hero .hero-content p{text-align:left!important;margin:0!important}
 .hero .hero-cta-group{justify-content:flex-start!important}
-.hero .hero-cta-group .btn{font-size:clamp(16px,1.3vw,22px)!important;padding:min(21px,2.8vh) 52px!important}
+.hero .hero-cta-group .btn{font-size:14px!important;padding:16px 34px!important;min-height:0!important}
 }
 @media(max-width:768px){
 .hero .hero-container{align-items:flex-start!important}
@@ -986,7 +995,7 @@ if(reduce){show(1,false)}else{var p=v.play();if(p&&p.catch)p.catch(function(){})
 .hero .hero-title{font-size:clamp(32px,9.2vw,40px)!important;text-align:left!important}
 .hero .hero-content p{text-align:left!important}
 .hero .hero-cta-group{justify-content:flex-start!important;align-items:flex-start!important}
-.hero .hero-cta-group .btn{font-size:16px!important;padding:17px 44px!important}
+.hero .hero-cta-group .btn{font-size:14px!important;padding:16px 34px!important;min-height:0!important}
 }
 </style>
 <style id="hero-title-3">
