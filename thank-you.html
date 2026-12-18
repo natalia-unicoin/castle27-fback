@@ -711,8 +711,8 @@ p{text-wrap:pretty}
 #main-header .nav-links .dropdown-content a:last-child{border-bottom:0}
 #main-header .nav-links .dropdown-content a:hover{background:#F8F8FA;color:#A03FA3!important}
 @media(max-width:768px){#main-header .nav-links .dropdown{flex-direction:column;align-items:center;width:100%;text-align:center;padding:0;margin:0}#main-header .nav-links .dropdown>a:after{display:none}#main-header .nav-links .dropdown-content{display:flex!important;position:static;transform:none;box-shadow:none;border:0;background:transparent;min-width:0;width:100%}#main-header .nav-links .dropdown-content a{border:0;padding:8px 5vw!important;font-weight:500!important}}
+@media(min-width:769px) and (max-width:1100px){#main-header .nav-links{gap:clamp(10px,1.5vw,18px)!important;flex-wrap:nowrap!important}#main-header .nav-links>a{font-size:12.5px!important;letter-spacing:.2px!important;white-space:nowrap!important}#main-header{padding-left:clamp(16px,3vw,40px)!important;padding-right:clamp(16px,3vw,40px)!important}#main-header .header-actions{gap:10px!important}}
 </style>
-<script id="dd-js">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".dropdown>a");var all=document.querySelectorAll(".dropdown");if(a){e.preventDefault();var d=a.parentNode,o=d.classList.contains("open");all.forEach(function(x){x.classList.remove("open")});if(!o)d.classList.add("open")}else{all.forEach(function(x){x.classList.remove("open")})}});</script>
 </head>
 
     <body>
@@ -722,8 +722,9 @@ p{text-wrap:pretty}
             <img src="./public/images/common/logo-color.svg?v=4" alt="CASTLE" class="logo-dark">
         </a>
         <nav class="nav-links" id="main-nav">
+            <a href="aboutus.html" style="text-transform: none;">About Us</a>
             <a href="about.html" style="text-transform: none;">We are Castle</a>
-            <div class="dropdown"><a href="#" role="button" aria-haspopup="true">MasterClass & Series</a><div class="dropdown-content"><a href="reset.html">Reset Program</a><a href="masterclass.html">MasterClass Series</a></div></div>
+            <a href="masterclass.html" style="text-transform: none;">MasterClass</a>
             <a href="partners.html" style="text-transform: none;">Partners</a>
             <a href="contact.html" style="text-transform: none;">Contact Us</a>
         </nav>
@@ -806,7 +807,7 @@ p{text-wrap:pretty}
                 <div class="footer-col">
                     <h4>Explore</h4>
                     <a href="masterclass.html">MasterClass</a>
-                    <a href="reset.html">Wellbeing &amp; Wealth Reset</a>
+                    <a href="index.html">Wellbeing &amp; Wealth Reset</a>
                     <a href="partners.html">Partners</a>
                 </div>
                 <div class="footer-col">
@@ -950,161 +951,11 @@ p{text-wrap:pretty}
         }
     </script>
 
-    <!-- Unified CTA Modal -->
-    <div id="waitlistModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999; background: rgba(17,17,17,0.85); align-items: center; justify-content: center; backdrop-filter: blur(8px);">
-        <div style="background: #FFFFFF; padding: 40px 40px; border-radius: 8px; max-width: 650px; width: 90%; position: relative; max-height: 90vh; overflow-y: auto; text-align: left; box-shadow: 0 40px 100px rgba(0,0,0,0.4);">
-            <button onclick="document.getElementById('waitlistModal').style.display='none';" style="position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 30px; cursor: pointer; color: #2A2A2A; line-height: 1; padding: 0;; font-family: 'Cal Sans', 'Inter', sans-serif">&times;</button>
-            
-            <h2 class="section-heading color-reveal" id="modalTitle" style="margin-top: 10px; margin-bottom: 10px; text-align: center; font-size: clamp(22px, 6vw, 42px); white-space: nowrap;; font-family: 'Cal Sans', 'Inter', sans-serif">Welcome to Castle</h2>
-            
-            
-            <form action="https://buildyourcastle.us10.list-manage.com/subscribe/post?u=4766d7bd8debcf610dadddfb6&amp;id=53677e9563" target="_blank" method="POST" id="unifiedForm" class="waitlist-form" onsubmit="prepareUnifiedFormSubmit(event)">
-                <input type="hidden" name="SOURCE" id="unifiedSource" value="Waitlist">
-                <div aria-hidden="true" style="position: absolute; left: -5000px;"><input type="text" name="b_4766d7bd8debcf610dadddfb6_53677e9563" tabindex="-1" value=""></div>
-                
-                <!-- Interests Checkboxes -->
-                <div class="form-group" style="margin-bottom: 20px;">
-                    <label style="font-size: 15px; font-weight: 700; color: #1A1A1A; margin-bottom: 15px; display: block;">What would you like to do at Castle? <span style="font-size: 13px; font-weight: 400; color: #4B5563; margin-left: 6px;">(you can select more than one option)</span></label>
-                    <style>
-                        .interests-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
-                    </style>
-                    <div class="interests-grid">
-                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; font-weight: 400;"><input type="checkbox" id="chk_waitlist" value="Waitlist" style="width:18px; height:18px; margin:0;"> I want to join the MasterClass Series</label>
-                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; font-weight: 400;"><input type="checkbox" id="chk_partner" value="Partner" style="width:18px; height:18px; margin:0;"> I want to collaborate with Castle</label>
-                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; font-weight: 400;"><input type="checkbox" id="chk_contact" value="Contact" style="width:18px; height:18px; margin:0;"> I want to connect with the team</label>
-                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; font-weight: 400;"><input type="checkbox" id="chk_newsletter" value="Newsletter" checked style="width:18px; height:18px; margin:0; accent-color: #A03FA3;"> I want to receive updates</label>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="fname">Full Name *</label>
-                        <input type="text" id="fname" name="FNAME" required placeholder="Jane Doe">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email Address *</label>
-                        <input type="email" id="email" name="EMAIL" required placeholder="jane@example.com">
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" name="PHONE" placeholder="+1 234 567 8900">
-                    </div>
-                    <div class="form-group">
-                        <label for="age">Age</label>
-                        <select id="age" name="AGE">
-                            <option value="" disabled selected>Select age range</option>
-                            <option value="18-24">18-24</option>
-                            <option value="25-29">25-29</option>
-                            <option value="30-34">30-34</option>
-                            <option value="35-39">35-39</option>
-                            <option value="40-44">40-44</option>
-                            <option value="45-49">45-49</option>
-                            <option value="50-54">50-54</option>
-                            <option value="55-59">55-59</option>
-                            <option value="60+">60+</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="country">Country</label>
-                        <select id="country" name="COUNTRY">
-                            <option value="" disabled selected>Select your country</option>
-                            <option value="United States">United States</option>
-                            <option value="United Kingdom">United Kingdom</option>
-                            <option value="Canada">Canada</option>
-                            <option value="Australia">Australia</option>
-                            <option value="Argentina">Argentina</option>
-                            <option value="Brazil">Brazil</option>
-                            <option value="Chile">Chile</option>
-                            <option value="Colombia">Colombia</option>
-                            <option value="Mexico">Mexico</option>
-                            <option value="Peru">Peru</option>
-                            <option value="Spain">Spain</option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="linkedin">LinkedIn URL</label>
-                        <input type="url" id="linkedin" name="LINKEDIN" placeholder="https://linkedin.com/in/janedoe">
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="company">Company / Organization</label>
-                        <input type="text" id="company" name="COMPANY" placeholder="Acme Corp">
-                    </div>
-                    <div class="form-group">
-                        <label for="role">Your Role / Title</label>
-                        <input type="text" id="role" name="ROLE" placeholder="Founder / CEO">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="instagram">Instagram Handle</label>
-                    <input type="text" id="instagram" name="INSTAGRAM" placeholder="@janedoe">
-                </div>
-
-                <div class="checkbox-group" style="margin-top: 15px;">
-                    <input type="checkbox" id="consent" name="CONSENT" required checked style="width: 18px; height: 18px; margin: 0; padding: 0; accent-color: #A03FA3;">
-                    <label for="consent" style="margin-left: 0;">I consent to Castle contacting me to share updates about the platform, launch information, and Community events.</label>
-                </div>
-
-                <!-- Anti-spam Honeypot -->
-                <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="b_name" tabindex="-1" value=""></div>
-
-                <button type="submit" class="waitlist-submit" style="margin-top: 20px;">Submit</button>
-            </form>
-        </div>
-    </div>
+    
+    
     <script src="./js/mailchimp.js"></script>
 
-    <script>
-        function openUnifiedModal(sourceType) {
-            // Uncheck all main interests first
-            if(document.getElementById('chk_waitlist')) document.getElementById('chk_waitlist').checked = false;
-            if(document.getElementById('chk_partner')) document.getElementById('chk_partner').checked = false;
-            if(document.getElementById('chk_contact')) document.getElementById('chk_contact').checked = false;
-            
-            // Always keep newsletter checked by default
-            if(document.getElementById('chk_newsletter')) document.getElementById('chk_newsletter').checked = true;
-
-            // Check based on source
-            if (sourceType === 'waitlist') {
-                if(document.getElementById('chk_waitlist')) document.getElementById('chk_waitlist').checked = true;
-            } else if (sourceType === 'partner') {
-                if(document.getElementById('chk_partner')) document.getElementById('chk_partner').checked = true;
-            } else if (sourceType === 'contact') {
-                if(document.getElementById('chk_contact')) document.getElementById('chk_contact').checked = true;
-            } else if (sourceType === 'newsletter') {
-                // If they specifically clicked newsletter, we just ensure it's checked
-                if(document.getElementById('chk_newsletter')) document.getElementById('chk_newsletter').checked = true;
-            }
-
-            // Show modal
-            if(document.getElementById('waitlistModal')) document.getElementById('waitlistModal').style.display = 'flex';
-        }
-
-        function prepareUnifiedFormSubmit(e) {
-            // Intercept submit to populate SOURCE with all checked interests
-            let interests = [];
-            if (document.getElementById('chk_waitlist') && document.getElementById('chk_waitlist').checked) interests.push("Waitlist");
-            if (document.getElementById('chk_partner') && document.getElementById('chk_partner').checked) interests.push("Partner");
-            if (document.getElementById('chk_contact') && document.getElementById('chk_contact').checked) interests.push("Contact");
-            if (document.getElementById('chk_newsletter') && document.getElementById('chk_newsletter').checked) interests.push("Newsletter");
-            
-            if (interests.length === 0) {
-                interests.push("No specific interest");
-            }
-
-            if(document.getElementById('unifiedSource')) document.getElementById('unifiedSource').value = interests.join(", ");
-        }
-    </script>
+    
     
 <script id="title-dots">
 (function(){
