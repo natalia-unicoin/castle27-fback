@@ -755,6 +755,7 @@ section.rs-hero,section.hero.snap-section{padding-bottom:max(36px,5vh)!important
 @media(min-width:769px){:root{--hbh:calc(2.08*var(--ht) + 4.14*var(--pfs) + 112px)}}
 @media(max-width:768px){section.rs-hero,section.hero.snap-section{padding-top:52vh!important}}
 </style>
+<style id="inf-gap">#influence-grid{margin-top:100px!important}@media(max-width:768px){#influence-grid{margin-top:64px!important}}</style>
 </head>
 
     <body>
@@ -819,29 +820,18 @@ section.rs-hero,section.hero.snap-section{padding-bottom:max(36px,5vh)!important
 
     <div id="influence-grid" class="color-reveal" style="max-width: 1400px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: 1fr; border-radius: 5px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.08); background-color: #A03FA3; position: relative;">
         <style>
-            .inf-img-container {
-                position: relative;
-                min-height: 480px;
-            }
-            .inf-img-container img {
-                position: absolute;
-                top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 10%; z-index: 1;
+            .inf-img-container { position: relative; min-height: 480px; display: none; }
+            .inf-img-container { overflow: hidden; }
+            .inf-img-container img { position: absolute; bottom: 0; right: -2%; left: auto; top: auto; width: 108%; height: 104%; max-width: none; object-fit: contain; object-position: right bottom; z-index: 1; }
+            #influence-grid > div:first-of-type { padding-top: 56px !important; padding-bottom: 56px !important; }
+            @media (min-width: 768px) {
+                #influence-grid { grid-template-columns: 1.1fr 0.9fr !important; overflow: hidden !important; }
+                .inf-img-container { display: block; min-height: auto; }
+                #influence-grid > div:first-of-type { padding: 60px clamp(24px, 4vw, 60px) !important; }
             }
             @media (min-width: 1024px) {
-                #influence-grid {
-                    grid-template-columns: 1fr 1fr !important;
-                    overflow: visible !important;
-                }
-                .inf-img-container {
-                    min-height: auto;
-                }
-                .inf-img-container img {
-                    top: -25px;
-                    height: calc(100% + 25px);
-                    border-radius: 0 5px 5px 0;
-                    object-position: right 20%;
-                }
-
+                #influence-grid { grid-template-columns: 1fr 1fr !important; }
+                #influence-grid > div:first-of-type { padding: 64px clamp(30px, 6vw, 60px) !important; }
             }
         </style>
         
@@ -849,10 +839,10 @@ section.rs-hero,section.hero.snap-section{padding-bottom:max(36px,5vh)!important
         <!-- Left Content -->
         <div style="padding: 100px clamp(30px, 6vw, 60px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; position: relative; z-index: 2;">
             <div style="color: #FFFFFF; line-height: 1.4;">
-                <p class="section-subtitle-1" style="color: rgba(255,255,255,0.9); margin-bottom: 30px; font-weight: 400; font-size: clamp(22px, 2.5vw, 34px); line-height: 1.4;">Castle is building a <strong style="font-weight: 700; color: #FFFFFF;">new Web3-powered ecosystem</strong>, where creators, leaders, brands, and communities can <strong style="font-weight: 700; color: #FFFFFF;">turn into value</strong> their <strong style="font-weight: 700; color: #FFFFFF;">expertise, audience, reach, credibility, and resources</strong>, in exchange for <strong style="font-weight: 700; color: #FFFFFF;">Castle tokens</strong> and <strong style="font-weight: 700; color: #FFFFFF;">shared growth</strong>.</p>
+                <p class="section-subtitle-1" style="color: rgba(255,255,255,0.9); margin-bottom: 30px; font-weight: 400; font-size: clamp(22px, 2.5vw, 34px); line-height: 1.4;">Castle is building a <strong style="font-weight: 700; color: #FFFFFF;">new Web3-powered ecosystem</strong> where creators, leaders, brands, and Communities can <strong style="font-weight: 700; color: #FFFFFF;">tokenize</strong> their <strong style="font-weight: 700; color: #FFFFFF;">expertise, audience, reach, credibility, and resources</strong> in exchange for <strong style="font-weight: 700; color: #FFFFFF;">Castle tokens</strong> and <strong style="font-weight: 700; color: #FFFFFF;">shared upside</strong>.</p>
                 <p class="section-subtitle-1" style="color: rgba(255,255,255,0.95); margin-bottom: 0;">
                     <span style="font-family: 'Cal Sans', 'Inter', sans-serif; font-size: clamp(32px, 4.2vw, 50px); font-weight: 400; line-height: 1.2; display: block; margin-bottom: 5px; color: #FFFFFF;">Bring what makes you powerful</span>
-                    &mdash; your voice, your network, your platform, or your community &mdash; and grow with us as we scale a global movement for women and wealth.
+                    &mdash; your voice, network, platform, or Community &mdash; and grow with us as we scale a global movement for Women and Wealth.
                 </p>
             </div>
         </div>
@@ -860,7 +850,7 @@ section.rs-hero,section.hero.snap-section{padding-bottom:max(36px,5vh)!important
         <!-- Right Image -->
         <div class="inf-img-container">
 
-            <img src="./public/images/common/inf-section.jpg" alt="Influence">
+            <img src="./public/images/common/inf-section.webp?v=2" alt="Influence" loading="lazy" decoding="async">
         </div>
     </div>
 
